@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After Hours — Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="moon" aria-hidden="true">&#9789;</span>
+    <div>
+      <h1>After Hours <span>Radar</span></h1>
+      <p class="tagline">Pre-token protocols, ranked by what the market already pays for the same kind of business.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main>
+  <section class="model card" id="model-card" aria-label="How the value is worked out"></section>
+
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button id="tab-board" class="tab active" role="tab" aria-selected="true">Ranked board</button>
+    <button id="tab-live" class="tab" role="tab" aria-selected="false">Already trading</button>
+  </nav>
+
+  <section id="view-board" class="view">
+    <div class="toolbar card">
+      <label class="field grow">Search
+        <input id="q" type="search" placeholder="Protocol name or slug…" autocomplete="off">
+      </label>
+      <label class="field">Category
+        <select id="cat"><option value="">All categories</option></select>
+      </label>
+      <label class="field">Chain
+        <select id="chain"><option value="">All chains</option></select>
+      </label>
+      <label class="field">Sort by
+        <select id="sort">
+          <option value="rank">Rank (implied value)</option>
+          <option value="tvl">TVL</option>
+          <option value="growth">7-day growth</option>
+          <option value="age">Age</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </label>
+      <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="tablewrap card">
+      <table id="board">
+        <thead><tr>
+          <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chain</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+          <th class="num">Peer &times;</th><th class="num">Implied value</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="hint">Click a row for the protocol's detail: the model's working, its peer multiple, and the six-step farm plan.</p>
+    <section class="detail card" id="detail" aria-live="polite"></section>
+  </section>
+
+  <section id="view-live" class="view hidden">
+    <p class="lede">These tokens already trade, so the market — not the model — sets their value. They are shown apart from the ranked board, and their market-cap / TVL ratios are the peers the model prices the pre-token board against.</p>
+    <div class="tablewrap card">
+      <table id="live-table">
+        <thead><tr>
+          <th>Protocol</th><th>Category</th><th>Chain</th>
+          <th class="num">TVL</th><th class="num">Market cap</th><th class="num">MCap / TVL</th><th class="num">7d</th>
+        </tr></thead>
+        <tbody id="live-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Implied value is this radar's own claim, never make.fun's: <span id="formula"></span> Snapshot as of <span id="asof"></span>, from DefiLlama. Nothing here predicts whether or when a token is issued.</p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
